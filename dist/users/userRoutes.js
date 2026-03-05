@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.userRouter = void 0;
+const express_1 = require("express");
+const authMiddleware_1 = require("../auth/authMiddleware");
+const roleMiddleware_1 = require("../auth/roleMiddleware");
+const userController_1 = require("./userController");
+const userRouter = (0, express_1.Router)();
+exports.userRouter = userRouter;
+userRouter.get("/admin/users", authMiddleware_1.authMiddleware, (0, roleMiddleware_1.roleMiddleware)("ADMIN"), userController_1.getAllUsers);
